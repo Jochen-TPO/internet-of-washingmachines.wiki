@@ -100,7 +100,9 @@ Once a combination of parameters has been submitted, the use will be able to sel
 | **When** | After device has connected to the wifi |
 | **Protocol** | HTTP POST |
 | **Format** | JSON |
+
 ### Data
+
 | Name | Direction | Optional | Data type | Description |
 | --- | --- | --- | --- | --- |
 | hwId | request | required | String | The hardware ID of the device (TBD: CPU serial, MAC address, …) |
@@ -108,6 +110,7 @@ Once a combination of parameters has been submitted, the use will be able to sel
 | deviceID | response | required | UUID | The device ID (unique key) in the IoW portal database |
 
 **MachineInfo**
+
 | Name | Direction | Optional | Data type | Description |
 | --- | --- | --- | --- | --- |
 | brand | request | required | String | The machine brand |
@@ -115,14 +118,18 @@ Once a combination of parameters has been submitted, the use will be able to sel
 | installationDate | request | optional | Date | The date the machine was bought / installed |
 | refurbishmentStatus | request | optional | Enum | One of: "new" (new machine), "refurbished" (refurbished machine) |
 | zipCode | request | required | Number | The zip code where the washing machine is installed |
+
 ### Errors
+
 | Error code | Name | Description |
 | --- | --- | --- |
 | | deviceExists | Device was already added to the portal. Is this a good idea? Maybe overwrite previous data? |
+
 ### Example
 `TBD`
 ## Log data
 ### Overview
+
 | | |
 | --- | --- |
 | **Name** | data |
@@ -131,113 +138,153 @@ Once a combination of parameters has been submitted, the use will be able to sel
 | **When** | Regular interval or after data change  TBD |
 | **Protocol** | HTTP PUT |
 | **Format** | JSON |
+
 ### Data
-Name	Direction	Optional	Data type	Description
-deviceID	request	required	String	Device id received during onboarding
-timestamp	request	required	Datetime	Timestamp of measurements
-current	request	required	Number	Current usage in A
-waterflow	request	required	Number	Water usage in l/min
-envTemperature	request	required	Number	Environmental temperature (external to machine) in °C
-envHumidity	request	required	Number	Environmental humidity (external to machine) in %
-envPressure	request	required	Number	Environmental air pressure (external to machine) in hPa
-vibration	request	required	Number	Vibration of the machine (externally measured) in  
-userParameters	request	optional	UserParameters	Extra measurement information (of additional sensors)
+
+| Name | Direction | Optional | Data type | Description |
+| --- | --- | --- | --- | --- |
+| deviceID | request | required | String | Device id received during onboarding |
+| timestamp | request | required | Datetime | Timestamp of measurements |
+| current | request | required | Number | Current usage in A |
+| waterflow | request | required | Number | Water usage in l/min |
+| envTemperature | request | required | Number | Environmental temperature (external to machine) in °C |
+| envHumidity | request | required | Number | Environmental humidity (external to machine) in % |
+| envPressure | request | required | Number | Environmental air pressure (external to machine) in hPa |
+| vibration | request | required | Number | Vibration of the machine (externally measured) in   |
+| userParameters | request | optional | UserParameters | Extra measurement information (of additional sensors) |
+
 **UserParameters**
-Name	Direction	Optional	Data type	Description
-userParameter	request	1..n	UserParameter	List of extra measurements
+
+| Name | Direction | Optional | Data type | Description |
+| --- | --- | --- | --- | --- |
+| userParameter | request | 1..n | UserParameter | List of extra measurements |
+
 **UserParameter**
-Name	Direction	Optional	Data type	Description
-name	request	required	String	Name of the parameter being measured
-unit	request	required	String	Unit of the parameter
-value	request	required	Number	Value of the parameter
+
+| Name | Direction | Optional | Data type | Description |
+| --- | --- | --- | --- | --- |
+| name | request | required | String | Name of the parameter being measured |
+| unit | request | required | String | Unit of the parameter |
+| value | request | required | Number | Value of the parameter |
+
 ### Errors
-Error code	Name	Description
+| Error code | Name | Description |
+| --- | --- | --- |
 		
 ### Example
-TBD
+`TBD`
 ## Register Callback
 ### Overview
-Name	registerCallback
-Description	Registers a callback URL (webhook) which will receive washing data each time a washing cycle has ended
-Direction	Data stream processor → portal
-When	Depends on data stream processor
-Protocol	HTTP PUT
-Format	JSON
+
+| | |
+| --- | --- |
+| Name | registerCallback |
+| Description | Registers a callback URL (webhook) which will receive washing data each time a washing cycle has ended |
+| Direction | Data stream processor → portal |
+| When | Depends on data stream processor |
+| Protocol | HTTP PUT |
+| Format | JSON |
+
 ### Data
-Name	Direction	Optional	Data type	Description
-apiKey	request	required	String	The api key received from the IoW platform administrator
-webhook	request	required	URL	The url to the webhook that will receive the washing cycle data  TBD: could be a service bus or any other kind of messaging platform
-filter	request	optional	EventFilter	Filter parameters to select which data to receive
+
+| Name | Direction | Optional | Data type | Description |
+| --- | --- | --- | --- | --- |
+| apiKey | request | required | String | The api key received from the IoW platform administrator |
+| webhook | request | required | URL | The url to the webhook that will receive the washing cycle data  TBD: could be a service bus or any other kind of messaging platform |
+| filter | request | optional | EventFilter | Filter parameters to select which data to receive |
+
 **EventFilter**
-Name	Direction	Optional	Data type	Description
-brand	request	optional	String	The machine brand
-model	request	optional	String	The machine model number
-from	request	optional	Datetime	From time
-to	request	optional	Datetime	To time
-refurbishmentStatus	request	optional	Enum	One of:
-* “new”: new machine
-* “refurbished”: refurbished machine
-zipCode	request	optional	Number	The zip code where the washing machine is installed
-washingProgram	request	optional	Enum or String	Selection criterium for which program was started. Format TBD
+
+| Name | Direction | Optional | Data type | Description |
+| --- | --- | --- | --- | --- |
+| brand | request | optional | String | The machine brand |
+| model | request | optional | String | The machine model number |
+| from | request | optional | Datetime | From time |
+| to | request	optional | Datetime | To time |
+| refurbishmentStatus | request | optional | Enum | One of: "new" (new machine), "refurbished" (refurbished machine) |
+| zipCode | request | optional	Number | The zip code where the washing machine is installed |
+| washingProgram | request | optional | Enum or String | Selection criterium for which program was started. Format TBD |
+
 ### Errors
-Error code	Name	Description
+| Error code | Name | Description |
+| --- | --- | --- |
 		
 ### Example
-TBD
+`TBD`
 ## Data download
 ### Overview
-Name	download
-Description	Allows a data mining application to download data sets
-Direction	Data mining application → portal
-When	Depends on data mining application
-Protocol	HTTP GET
-Format	Request: URL parameters
+
+| | |
+| --- | --- |
+| Name | download |
+| Description | Allows a data mining application to download data sets |
+| Direction | Data mining application → portal |
+| When | Depends on data mining application |
+| Protocol | HTTP GET |
+| Format | Request: URL parameters |
+
 Response: Zip file download
+
 ### Data
-Name	Direction	Optional	Data type	Description
-apiKey	request	required	String	The api key received from the IoW platform administrator
-brand	request	optional	String	The machine brand
-model	request	optional	String	The machine model number
-from	request	optional	Datetime	From time
-to	request	optional	Datetime	To time
-refurbishmentStatus	request	optional	Enum	One of:
-* “new”: new machine
-* “refurbished”: refurbished machine
-zipCode	request	optional	Number	The zip code where the washing machine is installed
-washingProgram	request	optional	Enum or String	Selection criterium for which program was started. Format TBD
+
+| Name | Direction | Optional | Data type | Description |
+| --- | --- | --- | --- | --- |
+| apiKey | request | required | String | The api key received from the IoW platform administrator |
+| brand | request | optional | String | The machine brand |
+| model | request | optional | String | The machine model number |
+| from | request | optional | Datetime | From time |
+| to | request | optional | Datetime | To time |
+| refurbishmentStatus | request | optional | Enum | One of: "new" (new machine), "refurbished" (refurbished machine) |
+| zipCode | request | optional | Number | The zip code where the washing machine is installed |
+| washingProgram | request | optional | Enum or String | Selection criterium for which program was started. Format TBD |
+
 ### Response
+
 The response will consist of a zip file data stream. The zip file will contain one CSV file per washing cycle within the query criteria. This CSV file contains time-series data as received from the IoW device.
-Additionally a JSON file will be added with metadata for each washing cycle (brand, model, program, additional sensors, …)
+Additionally a JSON file will be added with metadata for each washing cycle (brand, model, program, additional sensors, ...)
+
 ### Errors
-Error code	Name	Description
+
+| Error code | Name | Description |
+| --- | --- | --- |
 		
 ### Example
-TBD
+`TBD`
 ## Washing event
 ### Overview
-Name	washingEvent
-Description	Allows a device to be onboarded on the IoW portal so it can start sending data.
-Direction	portal → Data stream processor
-When	After each washing cycle ends
-Protocol	HTTP PUT
-Format	JSON
+
+| | |
+| --- | --- |
+| **Name** | washingEvent |
+| **Description** | Allows a device to be onboarded on the IoW portal so it can start sending data. |
+| **Direction** | portal → Data stream processor |
+| **When** | After each washing cycle ends |
+| **Protocol** | HTTP PUT |
+| **Format** | JSON |
+
 ### Data
-Name	Direction	Optional	Data type	Description
-hwId	request	required	String	The hardware ID of the device (TBD: CPU serial, MAC address, …)
-machineInfo	request	required	MachineInfo	Specific information relating to the washing machine model and make
-deviceID	response	required	UUID	The device ID (unique key) in the IoW portal database
+
+| Name | Direction | Optional | Data type | Description |
+| --- | --- | --- | --- | --- |
+| hwId | request | required | String | The hardware ID of the device (TBD: CPU serial, MAC address, ...) |
+| machineInfo | request | required | MachineInfo | Specific information relating to the washing machine model and make |
+| deviceID | response | required | UUID | The device ID (unique key) in the IoW portal database |
+
 **MachineInfo**
-Name	Direction	Optional	Data type	Description
-brand	request	required	String	The machine brand
-model	request	required	String	The machine model number
-installationDate	request	optional	Date	The date the machine was bought / installed
-refurbishmentStatus	request	optional	Enum	One of:
-* “new”: new machine
-* “refurbished”: refurbished machine
-zipCode	response	required	Number	The zip code where the washing machine is installed
+
+| Name | Direction | Optional | Data type | Description |
+| --- | --- | --- | --- | --- |
+| brand | request | required | String | The machine brand |
+| model | request | required | String | The machine model number |
+| installationDate | request | optional | Date | The date the machine was bought / installed |
+| refurbishmentStatus | request | optional | Enum | One of: "new" (new machine), "refurbished" (refurbished machine) |
+| zipCode | response | required | Number | The zip code where the washing machine is installed |
+
 ### Errors
-Error code	Name	Description
-	deviceExists	Device was already added to the portal
- is this a good idea? Maybe overwrite previous data?
+
+| Error code | Name | Description |
+| --- | --- | --- |
+| | deviceExists | Device was already added to the portal. Is this a good idea? Maybe overwrite previous data? |
+
 ### Example
-TBD
+`TBD`
