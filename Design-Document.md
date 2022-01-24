@@ -123,12 +123,14 @@ Once a combination of parameters has been submitted, the use will be able to sel
 `TBD`
 ## Log data
 ### Overview
-Name	data
-Description	Send a record of sensor data to the IoW portal
-Direction	device → portal
-When	Regular interval or after data change  TBD
-Protocol	HTTP PUT
-Format	JSON
+| | |
+| --- | --- |
+| **Name** | data |
+| **Description** | Send a record of sensor data to the IoW portal |
+| **Direction** | device → portal |
+| **When** | Regular interval or after data change  TBD |
+| **Protocol** | HTTP PUT |
+| **Format** | JSON |
 ### Data
 Name	Direction	Optional	Data type	Description
 deviceID	request	required	String	Device id received during onboarding
