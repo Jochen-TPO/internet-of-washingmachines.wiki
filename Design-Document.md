@@ -91,12 +91,12 @@ Once a combination of parameters has been submitted, the use will be able to sel
 # Messages / API
 ## Onboarding
 ### Overview
-Name	onboarding
-Description	Allows a device to be onboarded on the IoW portal so it can start sending data.
-Direction	device → portal
-When	After device has connected to the wifi
-Protocol	HTTP POST
-Format	JSON
+| Name | onboarding |
+| Description | Allows a device to be onboarded on the IoW portal so it can start sending data. |
+| Direction | device → portal |
+| When | After device has connected to the wifi |
+| Protocol | HTTP POST |
+|Format | JSON |
 ### Data
 Name	Direction	Optional	Data type	Description
 hwId	request	required	String	The hardware ID of the device (TBD: CPU serial, MAC address, …)
