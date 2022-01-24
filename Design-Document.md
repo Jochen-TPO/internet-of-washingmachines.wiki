@@ -91,6 +91,7 @@ Once a combination of parameters has been submitted, the use will be able to sel
 # Messages / API
 ## Onboarding
 ### Overview
+
 | Name | onboarding |
 | Description | Allows a device to be onboarded on the IoW portal so it can start sending data. |
 | Direction | device → portal |
