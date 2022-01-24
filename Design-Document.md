@@ -92,32 +92,35 @@ Once a combination of parameters has been submitted, the use will be able to sel
 ## Onboarding
 ### Overview
 
-| Name | onboarding |
-| Description | Allows a device to be onboarded on the IoW portal so it can start sending data. |
-| Direction | device → portal |
-| When | After device has connected to the wifi |
-| Protocol | HTTP POST |
-|Format | JSON |
+| | |
+| --- | --- |
+| **Name** | onboarding |
+| **Description** | Allows a device to be onboarded on the IoW portal so it can start sending data. |
+| **Direction** | device → portal |
+| **When** | After device has connected to the wifi |
+| **Protocol** | HTTP POST |
+| **Format** | JSON |
 ### Data
-Name	Direction	Optional	Data type	Description
-hwId	request	required	String	The hardware ID of the device (TBD: CPU serial, MAC address, …)
-machineInfo	request	required	MachineInfo	Specific information relating to the washing machine model and make
-deviceID	response	required	UUID	The device ID (unique key) in the IoW portal database
+| Name | Direction | Optional | Data type | Description |
+| --- | --- | --- | --- | --- |
+| hwId | request | required | String | The hardware ID of the device (TBD: CPU serial, MAC address, …) |
+| machineInfo | request | required | MachineInfo | Specific information relating to the washing machine model and make |
+| deviceID | response | required | UUID | The device ID (unique key) in the IoW portal database |
+
 **MachineInfo**
-Name	Direction	Optional	Data type	Description
-brand	request	required	String	The machine brand
-model	request	required	String	The machine model number
-installationDate	request	optional	Date	The date the machine was bought / installed
-refurbishmentStatus	request	optional	Enum	One of:
-•	“new”: new machine
-•	“refurbished”: refurbished machine
-zipCode	request	required	Number	The zip code where the washing machine is installed
+| Name | Direction | Optional | Data type | Description |
+| --- | --- | --- | --- | --- |
+| brand | request | required | String | The machine brand |
+| model | request | required | String | The machine model number |
+| installationDate | request | optional | Date | The date the machine was bought / installed |
+| refurbishmentStatus | request | optional | Enum | One of: "new" (new machine), "refurbished" (refurbished machine) |
+| zipCode | request | required | Number | The zip code where the washing machine is installed |
 ### Errors
-Error code	Name	Description
-	deviceExists	Device was already added to the portal
- is this a good idea? Maybe overwrite previous data?
-Example
-TBD
+| Error code | Name | Description |
+| --- | --- | --- |
+| | deviceExists | Device was already added to the portal. Is this a good idea? Maybe overwrite previous data? |
+### Example
+`TBD`
 ## Log data
 ### Overview
 Name	data
