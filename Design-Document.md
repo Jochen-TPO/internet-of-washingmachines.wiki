@@ -14,7 +14,7 @@ This approach should allow UCLL researcher and student teams to look into the wa
 
 # Processes
 ## Overview
- 
+
 ## Device onboarding
  
 ## Register washing cycle
