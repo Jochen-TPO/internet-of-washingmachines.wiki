@@ -11,20 +11,20 @@ This approach should allow UCLL researcher and student teams to look into the wa
 * Explore a built-in version of the device (e.g. Vanden Borre)
 * Add machine learning to the data stream (e.g. washing program classification, anomaly detection - UCLL lab)
 # Architecture
-
+![IoW system architecture](https://github.com/Jochen-TPO/internet-of-washingmachines/blob/main/doc/images/IoW_architecture.png)
 # Processes
 ## Overview
-
+![Overview of IoW processes](https://github.com/Jochen-TPO/internet-of-washingmachines/blob/main/doc/images/Overview.png)
 ## Device onboarding
- 
+![Sub process: onboarding of device on the portal](https://github.com/Jochen-TPO/internet-of-washingmachines/blob/main/doc/images/Onboarding.png)
 ## Register washing cycle
- 
+![Sub process: storing washing cycle measurements on server](https://github.com/Jochen-TPO/internet-of-washingmachines/blob/main/doc/images/Monitor%20washing%20machine.png)
 ## Add data stream processor
- 
+![Sub process: add data stream processor to the server](https://github.com/Jochen-TPO/internet-of-washingmachines/blob/main/doc/images/Add%20data%20stream%20processor.png)
 ## Get data dump
- 
+![Sub process: get sensor data dump of washing cycles](https://github.com/Jochen-TPO/internet-of-washingmachines/blob/main/doc/images/Get%20data%20dump.png)
 ## Get washing events
- 
+![Sub process: receive event updates each time a washing cycle ends](https://github.com/Jochen-TPO/internet-of-washingmachines/blob/main/doc/images/Get%20Washing%20events.png)
 # Hardware design
 ## Requirements
 ### Input
@@ -50,14 +50,19 @@ As the processing unit we’ve chosen a Raspberry Pi Zero W. These are the facto
 * Price: A Raspberry Pi Zero W is available for as little as 10€ - 13€. The final solution does not need to use a raspberry pi (even cheaper ESP32 or other based devices can be used when entering the commercialization phase).
 * Software development: the Raspberry Pi will allow for easier prototyping and development of the software. Software can be developed (or updated) directly on the device. There is also a large library of standard software (e.g. access point mode during device setup as user)
 * Hardware development: many standard hardware modules are available to easily connect sensors to the raspberry pi. In this case we can pair the Raspberry Pi up with a Groove Base Hat: [Groove Base HAT](https://www.seeedstudio.com/Grove-Base-Hat-for-Raspberry-Pi-Zero.html) . This allows for connecting the 4 base sensors and 4 additional sensors during the UCLL research phase.
-  
+![Raspberry Pi Zero W](https://github.com/Jochen-TPO/internet-of-washingmachines/blob/main/doc/images/RaspberryPiZeroW.png)
+![Groove HAT](https://github.com/Jochen-TPO/internet-of-washingmachines/blob/main/doc/images/GrooveHAT.png)
+
 ### Sensors
 Following the choice of the Raspberry Pi Zero and Groove Base Hat, these 4 sensors have been selected:
 * [Environmental Sensor](https://www.seeedstudio.com/Grove-BME280-Environmental-Sensor-Temperature-Humidity-Barometer.html) 
 * [Power Sensor](https://www.seeedstudio.com/Grove-Electricity-Sensor.html)
 * [Vibration Sensor](https://www.seeedstudio.com/Grove-Piezo-Vibration-Sensor.html)
 * [Water Flow Sensor](https://www.seeedstudio.com/Water-Flow-Sensor-YF-B5-p-2882.html or https://www.seeedstudio.com/Water-Flow-Sensor-YF-B6-p-2883.html)
-    
+![Environmental Sensor](https://github.com/Jochen-TPO/internet-of-washingmachines/blob/main/doc/images/TemperatureSensor.png)
+![Power Usage Sensor](https://github.com/Jochen-TPO/internet-of-washingmachines/blob/main/doc/images/PowerUsageSensor.png)
+![Vibration Sensor](https://github.com/Jochen-TPO/internet-of-washingmachines/blob/main/doc/images/VibrationSensor.png)
+![Water Flow Sensor](https://github.com/Jochen-TPO/internet-of-washingmachines/blob/main/doc/images/WaterFlowSensor.png)
 # Hardware installation
  
 Exact design of housing, mounting and connecting of devices is still TBD, perhaps after the basic electronics have been assembled.
@@ -81,13 +86,13 @@ This form will include:
 Once a combination of parameters has been submitted, the use will be able to select these from a “presets” drop-down list for future use. At a later stage (when an AI model has been trained) this model can detect the washing program and ask the user to confirm or correct. At an even later stage, when the AI model makes almost no mistakes, these queries can be eliminated.
 ## Screen designs
 ### Onboarding
- 
+![Onboarding screen design](https://github.com/Jochen-TPO/internet-of-washingmachines/blob/main/doc/images/OnboardingScreen.png)
 ### Programma selecteren
- 
+![Program selection screen design](https://github.com/Jochen-TPO/internet-of-washingmachines/blob/main/doc/images/ProgramSelection.png)
 ### Progrogramma bevestigen
- 
+![Program selection screen design](https://github.com/Jochen-TPO/internet-of-washingmachines/blob/main/doc/images/ProgramSelection.png)
 ### Foutmelding toevoegen
- 
+![Add error screen design](https://github.com/Jochen-TPO/internet-of-washingmachines/blob/main/doc/images/AddError.png)
 # Messages / API
 ## Onboarding
 ### Overview
