@@ -49,14 +49,14 @@ This approach should allow UCLL researcher and student teams to look into the wa
 As the processing unit we’ve chosen a Raspberry Pi Zero W. These are the factors that where taken into consideration:
 * Price: A Raspberry Pi Zero W is available for as little as 10€ - 13€. The final solution does not need to use a raspberry pi (even cheaper ESP32 or other based devices can be used when entering the commercialization phase).
 * Software development: the Raspberry Pi will allow for easier prototyping and development of the software. Software can be developed (or updated) directly on the device. There is also a large library of standard software (e.g. access point mode during device setup as user)
-* Hardware development: many standard hardware modules are available to easily connect sensors to the raspberry pi. In this case we can pair the Raspberry Pi up with a Groove Base Hat: https://www.seeedstudio.com/Grove-Base-Hat-for-Raspberry-Pi-Zero.html . This allows for connecting the 4 base sensors and 4 additional sensors during the UCLL research phase.
+* Hardware development: many standard hardware modules are available to easily connect sensors to the raspberry pi. In this case we can pair the Raspberry Pi up with a Groove Base Hat: [Groove Base HAT](https://www.seeedstudio.com/Grove-Base-Hat-for-Raspberry-Pi-Zero.html) . This allows for connecting the 4 base sensors and 4 additional sensors during the UCLL research phase.
   
 ### Sensors
 Following the choice of the Raspberry Pi Zero and Groove Base Hat, these 4 sensors have been selected:
 * [Environmental Sensor](https://www.seeedstudio.com/Grove-BME280-Environmental-Sensor-Temperature-Humidity-Barometer.html) 
-* https://www.seeedstudio.com/Grove-Electricity-Sensor.html 
-* https://www.seeedstudio.com/Grove-Piezo-Vibration-Sensor.html 
-* https://www.seeedstudio.com/Water-Flow-Sensor-YF-B5-p-2882.html or https://www.seeedstudio.com/Water-Flow-Sensor-YF-B6-p-2883.html 
+* [Power Sensor](https://www.seeedstudio.com/Grove-Electricity-Sensor.html)
+* [Vibration Sensor](https://www.seeedstudio.com/Grove-Piezo-Vibration-Sensor.html)
+* [Water Flow Sensor](https://www.seeedstudio.com/Water-Flow-Sensor-YF-B5-p-2882.html or https://www.seeedstudio.com/Water-Flow-Sensor-YF-B6-p-2883.html)
     
 # Hardware installation
  
@@ -223,7 +223,8 @@ Once a combination of parameters has been submitted, the use will be able to sel
 | Protocol | HTTP GET |
 | Format | Request: URL parameters |
 
-Response: Zip file download
+### Response
+Zip file download
 
 ### Data
 
