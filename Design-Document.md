@@ -100,6 +100,7 @@ Once a combination of parameters has been submitted, the use will be able to sel
 * Service-user: reseller of devices / hosehold appliances or service technicians who can monitor devices of their customers, create end-users, ...
 * Data-user: can access a data pool of measurements, get measurement updates, provide dashboards or notifications
 ### User access matrix
+
 | Right / access | Administrator | End user | Service user | Data user |
 | --- | --- | --- | --- |
 | Create users | Yes | No | Yes | No |
