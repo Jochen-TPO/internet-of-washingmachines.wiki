@@ -58,7 +58,7 @@ Following the choice of the Raspberry Pi Zero and Groove Base Hat, these 4 senso
 * [Environmental Sensor](https://www.seeedstudio.com/Grove-BME280-Environmental-Sensor-Temperature-Humidity-Barometer.html) 
 * [Power Sensor](https://www.seeedstudio.com/Grove-Electricity-Sensor.html)
 * [Vibration Sensor](https://www.seeedstudio.com/Grove-Piezo-Vibration-Sensor.html)
-* [Water Flow Sensor](https://www.seeedstudio.com/Water-Flow-Sensor-YF-B5-p-2882.html or https://www.seeedstudio.com/Water-Flow-Sensor-YF-B6-p-2883.html)
+* [Water Flow Sensor YF-B5](https://www.seeedstudio.com/Water-Flow-Sensor-YF-B5-p-2882.html) or [Water Flow Sensor YF-B6](https://www.seeedstudio.com/Water-Flow-Sensor-YF-B6-p-2883.html)
 ![Environmental Sensor](https://github.com/Jochen-TPO/internet-of-washingmachines/blob/main/doc/images/TemperatureSensor.png)
 ![Power Usage Sensor](https://github.com/Jochen-TPO/internet-of-washingmachines/blob/main/doc/images/PowerUsageSensor.png)
 ![Vibration Sensor](https://github.com/Jochen-TPO/internet-of-washingmachines/blob/main/doc/images/VibrationSensor.png)
