@@ -102,7 +102,7 @@ Once a combination of parameters has been submitted, the use will be able to sel
 ### User access matrix
 
 | Right - access | Administrator | End user | Service user | Data user |
-| --- | --- | --- | --- |
+| --- | --- | --- | --- | --- |
 | Create users | Yes | No | Yes | No |
 | Edit users | Yes | Own account (limited) | Own customers (limited) | Own account (limited) |
 | Create API keys | Yes | Yes, own data only | Yes, own customers only | Yes, filtered data only (filter set by administrator) |
