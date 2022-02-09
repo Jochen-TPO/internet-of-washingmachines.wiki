@@ -94,14 +94,14 @@ Once a combination of parameters has been submitted, the use will be able to sel
 ### Foutmelding toevoegen
 ![Add error screen design](https://github.com/Jochen-TPO/internet-of-washingmachines/blob/main/doc/images/AddError.png)
 ## User roles
-3 user roles have been defined for this project:
+4 user roles have been defined for this project:
 * Operator-Administrator: manages users, devices, device status, overall system administration on the portal, can add users or service-user accounts, ...
 * End-user: owner of a measuring device, can monitor their own devices and make some basic changes to their own data
 * Service-user: reseller of devices / hosehold appliances or service technicians who can monitor devices of their customers, create end-users, ...
 * Data-user: can access a data pool of measurements, get measurement updates, provide dashboards or notifications
 ### User access matrix
 
-| Right / access | Administrator | End user | Service user | Data user |
+| Right - access | Administrator | End user | Service user | Data user |
 | --- | --- | --- | --- |
 | Create users | Yes | No | Yes | No |
 | Edit users | Yes | Own account (limited) | Own customers (limited) | Own account (limited) |
